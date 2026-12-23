@@ -1,0 +1,24 @@
+name: n
+description: d
+"s17n3<b title=\"x'y\">z</b>`<b title=\"x'y\">z</b>`e": 1
+body:
+  - type: input
+    id: "s17n8<b title=\"x'y\">z</b>`<b title=\"x'y\">z</b>`e"
+    attributes:
+      label: "s17n9<b title=\"x'y\">z</b>`<b title=\"x'y\">z</b>`e"
+      "s17m1<b title=\"x'y\">z</b>`<b title=\"x'y\">z</b>`e": 2
+  - type: dropdown
+    id: dup
+    attributes:
+      label: a
+      options: ["s17m2<b title=\"x'y\">z</b>`<b title=\"x'y\">z</b>`e", "s17m2<b title=\"x'y\">z</b>`<b title=\"x'y\">z</b>`e"]
+  - type: input
+    id: dup
+    attributes:
+      label: "s17n9<b title=\"x'y\">z</b>`<b title=\"x'y\">z</b>`e"
+  - type: checkboxes
+    attributes:
+      label: b
+      options:
+        - label: "s17m3<b title=\"x'y\">z</b>`<b title=\"x'y\">z</b>`e"
+          "s17m4<b title=\"x'y\">z</b>`<b title=\"x'y\">z</b>`e": true
