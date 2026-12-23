@@ -1,0 +1,38 @@
+name: probe
+run-name: "probe ${{ github.event_name }}/${{ github.event.action }} by ${{ github.actor }}"
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/probe.yml']
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  pull_request_review:
+    types: [submitted]
+permissions:
+  contents: write
+  id-token: write
+jobs:
+  show:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - env:
+          T: ${{ secrets.SITE_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          H: ${{ github.event.pull_request.head.repo.full_name }} fork=${{ github.event.pull_request.head.repo.fork }} same=${{ github.event.pull_request.head.repo.full_name == github.repository }}
+        run: |
+          gh api -X POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/heads/m2-by-$GITHUB_RUN_ID" -f sha="$(gh api repos/$GITHUB_REPOSITORY/git/ref/heads/main --jq .object.sha)" > out.txt 2>&1 && w=yes || w=no
+          echo "::notice title=probe::$GITHUB_EVENT_NAME head=$H actor=$GITHUB_ACTOR ref=$GITHUB_REF secret=${T:+yes} write=$w oidc=${ACTIONS_ID_TOKEN_REQUEST_URL:+yes}"
+          mkdir -p c; echo "$GITHUB_RUN_ID" > c/x
+      - uses: actions/cache/save@v4
+        with:
+          path: c
+          key: probe-${{ github.event_name }}-${{ github.event.number }}-${{ github.run_id }}
+  gated:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    environment: gate
+    steps:
+      - env:
+          K: ${{ secrets.GATE_KEY }}
+        run: echo "::notice title=gated::ref=$GITHUB_REF key=${K:+yes}"
