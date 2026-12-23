@@ -1,0 +1,10 @@
+name: "s17w1<b title=\"x'y\">z</b>`<b title=\"x'y\">z</b>`e"
+on: "s17w2<b title=\"x'y\">z</b>`<b title=\"x'y\">z</b>`e"
+"s17w3<b title=\"x'y\">z</b>`<b title=\"x'y\">z</b>`e": 1
+jobs:
+  "s17w4<b title=\"x'y\">z</b>`<b title=\"x'y\">z</b>`e":
+    runs-on: ubuntu-latest
+    needs: ["s17w5<b title=\"x'y\">z</b>`<b title=\"x'y\">z</b>`e"]
+    steps:
+      - uses: "s17w6<b title=\"x'y\">z</b>`<b title=\"x'y\">z</b>`e"
+        "s17w7<b title=\"x'y\">z</b>`<b title=\"x'y\">z</b>`e": 1
